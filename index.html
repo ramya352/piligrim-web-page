@@ -1,0 +1,1550 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        /* aspect-ratio:3/2;
+        width:50% */
+        * {
+            padding: 0;
+            outline: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0px;
+        }
+
+        .navbar {
+            display: flex;
+            background-color: white;
+            padding: 1.5% 1% 1.5% 1%;
+            justify-content: space-evenly;
+            align-items: center;
+            font-size: 1.1rem;
+            font-weight: 600;
+            box-shadow: 0px 1px 4px rgb(196, 195, 195);
+            position: sticky;
+            top: 0px;
+            z-index: 100;
+        }
+
+        .navbar-links {
+            width: 65%;
+            line-height: normal;
+        }
+
+        .navbar-matter {
+            width: 10%;
+        }
+
+        .navbar-matter img {
+            width: 100%;
+            margin: 2px 3px;
+        }
+
+        .navbar-links {
+            line-height: 2;
+        }
+
+        .navbar-links a {
+            text-decoration: none;
+            font-family: "Roboto", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 400;
+            font-style: normal;
+            font-size: 1rem;
+            margin: 0.8%;
+            color: rgb(75, 74, 74);
+        }
+
+        .navbar-icons {
+            width: 15%;
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+        }
+
+        .navbar-icons i {
+            color: rgba(33, 27, 27);
+        }
+
+        .new-launch img {
+            width: 100%;
+        }
+
+        .categories {
+            display: flex;
+            justify-content: center;
+        }
+
+        .categories h1 {
+            font-family: "Roboto", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 600;
+            font-style: normal;
+            font-size: 2.8rem;
+            margin-top: 1%;
+            margin-bottom: 2%;
+        }
+
+        .categories-box {
+            width: 90%;
+            padding: 0% 9% 0% 9%;
+            margin: 0% 9% 0% 9%;
+        }
+
+        .categories-box img {
+            width: 10%;
+            margin: 0.3%;
+        }
+
+        .products {
+            width: 100%;
+            text-align: center;
+        }
+
+        .products a {
+            font-family: "Roboto", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 600;
+            font-style: normal;
+            width: 100%;
+            background: black;
+            color: white;
+            font-size: 0.8rem;
+            letter-spacing: normal;
+            line-height: 5;
+            padding: 0.5% 40% 0.5% 40%;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .sellers {
+            width: 65%;
+            margin: 0% 0% 0% 16%;
+        }
+
+        .best {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .best h4 {
+            font-family: "Roboto", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 600;
+            font-style: normal;
+            font-size: 1.1rem;
+            color: rgb(49, 49, 49);
+            margin-bottom: 0%;
+        }
+
+        .see {
+            font-family: "Roboto", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 400;
+            font-style: normal;
+            font-size: 1rem;
+            color: #00726c;
+            cursor: pointer;
+        }
+
+        .adore p {
+            font-family: "Roboto", sans-serif;
+            color: rgb(93, 90, 90);
+            font-optical-sizing: auto;
+            font-weight: 400;
+            font-style: normal;
+            font-size: 1rem;
+            margin-top: 0%;
+        }
+
+        .adore button {
+            padding: 0.6% 1.5% 0.6% 1.5%;
+            margin: 0% 0.7% 0.7% 0%;
+            border-radius: 10px;
+            border-color: rgb(246, 244, 244);
+            border-style: groove;
+            font-family: "Roboto", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 400;
+            font-style: normal;
+            font-size: 0.8rem;
+            color: rgb(74, 73, 73);
+            cursor: pointer;
+        }
+
+        .shop h1 {
+            font-family: "Roboto", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 600;
+            font-style: normal;
+            font-size: 2.8rem;
+            margin-top: 1%;
+            margin-bottom: 2%;
+        }
+
+        .shop-box {
+            width: 87%;
+            display: flex;
+            justify-content: space-around;
+            margin-left: 2.5%;
+            margin-bottom: 2%;
+        }
+
+        .shop-box img {
+            width: 9%;
+            padding-left: 0.3%;
+            padding-right: 0.3%;
+            border-radius: 15px;
+        }
+
+        .looking {
+            font-family: "Roboto", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 600;
+            font-style: normal;
+            font-size: 1.4rem;
+            color: #2b2929;
+            margin-top: 1%;
+            margin-bottom: 2%;
+        }
+
+        .looking-box {
+            width: 90%;
+            display: flex;
+            justify-content: space-evenly;
+            margin-left: 5%;
+            margin-right: 0%;
+        }
+
+        .looking-box img {
+            width: 13%;
+            margin-top: 1.3%;
+            padding: 0.5%;
+        }
+
+        .shop {
+            font-family: "Roboto", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 600;
+            font-style: normal;
+            font-size: 1.4rem;
+            color: #2b2929;
+            margin-top: 3%;
+        }
+
+        .shop-by {
+            margin-left: 7%;
+            width: 88%;
+        }
+
+        .shop-by img {
+            width: 13%;
+            margin-bottom: 2%;
+            margin-left: 1%;
+            padding-left: 2%;
+        }
+
+        .celeb {
+            width: 85%;
+            margin-bottom: 2%;
+            margin-left: 11%;
+        }
+
+        .celeb img {
+            width: 28%;
+            border-radius: 25px;
+            padding: 1.5%;
+        }
+
+        .celeb h1 {
+            font-family: "Roboto", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 600;
+            font-style: normal;
+            font-size: 3rem;
+            margin-top: 2%;
+            margin-bottom: 2%;
+        }
+
+        .piligrim {
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+            margin-top: 5%;
+        }
+
+        .piligrim-code,
+        .piligrim-matter {
+            width: 50% !important;
+        }
+
+        .piligrim-code img {
+            width: 75%;
+            margin-left: 15%;
+        }
+
+        .piligrim h1 {
+            font-family: "Roboto", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 600;
+            font-style: normal;
+            font-size: 2.4rem;
+            margin-top: 7%;
+        }
+
+        .clean {
+            font-family: "Roboto", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 400;
+            font-style: normal;
+            font-size: 0.9rem;
+            color: #2b2929;
+        }
+
+        .clean span {
+            font-family: "Roboto", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 600;
+            font-style: normal;
+            font-size: 0.9rem;
+        }
+
+        .chem span {
+            font-family: "Roboto", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 600;
+            font-style: normal;
+            font-size: 0.9rem;
+        }
+
+        .chem {
+            font-family: "Roboto", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 400;
+            font-style: normal;
+            font-size: 0.9rem;
+        }
+
+        .hair {
+            font-family: "Roboto", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 400;
+            font-style: normal;
+            font-size: 0.9rem;
+        }
+
+        .skin {
+            font-family: "Roboto", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 400;
+            font-style: normal;
+            font-size: 0.9rem;
+        }
+
+        .skin span {
+            font-family: "Roboto", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 600;
+            font-style: normal;
+            font-size: 0.9rem;
+        }
+
+        .buy {
+            width: 100%;
+            margin-top: 30px;
+        }
+
+        .buy img {
+            width: 100%;
+        }
+
+        .google {
+            width: 100%;
+            margin-top: 30px;
+            margin-bottom: 80px;
+        }
+
+        .google img {
+            width: 100%;
+        }
+
+        .customer {
+            margin-top: 2%;
+            margin-bottom: auto;
+        }
+
+        .customer h1 {
+            font-family: "Roboto", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 600;
+            font-style: normal;
+            font-size: 2.5rem;
+            margin-bottom: 1px;
+            padding-bottom: opx;
+        }
+
+        .states {
+            width: 100%;
+            display: flex;
+            justify-content: space-evenly;
+            margin-bottom: 2%;
+        }
+
+        .states img {
+            width: 23%;
+            padding-top: 1%;
+        }
+
+        .line {
+            width: 95%;
+            border-width: 2px;
+            position: absolute;
+            color: #858484;
+            margin-left: 2%;
+            margin-bottom: 8%;
+            box-shadow: white;
+        }
+
+        .discover {
+            width: 100%;
+            margin-top: 5%;
+            background: linear-gradient(to top, rgb(191, 240, 240), white);
+        }
+
+        .discover img {
+            width: 100%;
+            margin-bottom: 0px;
+        }
+
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            background-color: rgb(191, 240, 240);
+            padding: 3%;
+        }
+
+        .info h3,
+        .important h3 {
+            font-family: "Roboto", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 600;
+            font-style: normal;
+            font-size: 0.8rem;
+            color: rgb(63, 62, 62);
+        }
+
+        .info a,
+        .important a {
+            text-decoration: none;
+            color: rgb(86, 82, 82);
+            display: flex;
+            flex-direction: column;
+            padding-top: 5px;
+            padding-bottom: 5px;
+            margin-bottom: 3%;
+            font-family: "Roboto", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 200;
+            font-style: normal;
+            font-size: 0.9rem;
+        }
+
+        .important button {
+            background-color: rgb(96, 163, 163);
+            color: white;
+            border-radius: 5px;
+            border-color: rgb(96, 163, 163);
+            font-family: "Roboto", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 400;
+            font-style: normal;
+            font-size: 0.7rem;
+            margin-left: 0%;
+            margin-right: 0%;
+        }
+
+        .you {
+            font-family: "Roboto", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 600;
+            font-style: normal;
+            font-size: 0.7rem;
+            color: rgb(63, 62, 62);
+        }
+
+        .you h3 {
+            margin-bottom: 10%;
+        }
+
+        .you a {
+            color: black;
+            padding-left: 1px;
+            width: 100%;
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            text-align: center;
+            background-color: rgb(191, 240, 240);
+            margin: 0px 5px;
+        }
+
+        .cart1 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            margin-top: 2%;
+            margin-bottom: 4%;
+            margin-left: 2.5%;
+            margin-right: 1%;
+        }
+
+        .serum img,
+        .hair-growth img,
+        .anti-dandruff img,
+        .peeling-solution img {
+            width: 90%;
+            position: relative;
+            box-shadow: 0px 0px 2px rgba(193, 192, 192, 0.8);
+            border-radius: 5px;
+            margin-left: 2%;
+        }
+
+
+        .serum h4,
+        .hair-growth h4,
+        .anti-dandruff h4,
+        .peeling-solution h4 {
+            font-family: "Roboto", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 600;
+            font-style: normal;
+            font-size: 0.7rem;
+            color: #F27B58;
+            margin-bottom: 1%;
+            margin-left: 5%;
+        }
+
+        .serum h2,
+        .hair-growth h2,
+        .anti-dandruff h2,
+        .peeling-solution h2 {
+            font-family: "Roboto", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 600;
+            font-style: normal;
+            font-size: 0.9rem;
+            color: rgb(55, 54, 54);
+            margin-top: 0.1%;
+            margin-bottom: 5%;
+            margin-left: 5%;
+            cursor: pointer;
+        }
+
+        .serum p,
+        .hair-growth p,
+        .anti-dandruff p,
+        .peeling-solution p {
+            font-family: "Roboto", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 400;
+            font-style: normal;
+            font-size: 0.7rem;
+            color: rgb(132, 130, 130);
+            margin-top: 0.1%;
+            margin-bottom: 1.5%;
+            margin-left: 5%;
+        }
+
+        .serum h3,
+        .hair-growth h3,
+        .anti-dandruff h3,
+        .peeling-solution h3 {
+            font-family: "Roboto", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 400;
+            font-style: normal;
+            font-size: 0.7rem;
+            color: rgb(132, 130, 130);
+            margin-top: 0%;
+            margin-bottom: 3%;
+            margin-left: 5%;
+        }
+
+        .serum h5,
+        .hair-growth h5,
+        .anti-dandruff h5,
+        .peeling-solution h5 {
+            font-family: "Roboto", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 400;
+            font-style: normal;
+            font-size: 1.2rem;
+            color: rgb(40, 39, 39);
+            margin-top: 0.2%;
+            margin-bottom: 4%;
+            margin-left: 5%;
+        }
+
+        .serum button,
+        .hair-growth button,
+        .anti-dandruff button,
+        .peeling-solution button {
+            padding: 2.5% 33% 2.5% 33%;
+            border-radius: 10px;
+            background-color: #FACA0C;
+            color: rgb(49, 48, 48);
+            border: none;
+            font-size: 0.9rem;
+            margin-left: 5%;
+            cursor: pointer;
+        }
+
+        .cart2 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            margin-top: 5%;
+            margin-bottom: 5%;
+            margin-left: 4%;
+            width: 90%;
+
+        }
+
+        .mask img,
+        .advanced img,
+        .damaged-hair img,
+        .hydra-glow img {
+            width: 90%;
+            position: relative;
+
+        }
+
+        .mask h1,
+        .advanced h1,
+        .damaged-hair h1,
+        .hydra-glow h1 {
+            font-family: "Roboto", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 600;
+            font-style: normal;
+            font-size: 0.7rem;
+            color: #F27B58;
+
+        }
+
+        .mask h3,
+        .advanced h3,
+        .damaged-hair h3,
+        .hydra-glow h3 {
+            font-family: "Roboto", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 400;
+            font-style: normal;
+            font-size: 0.7rem;
+            color: rgb(40, 39, 39);
+            margin-top: 4px;
+        }
+
+        .mask span,
+        .advanced span,
+        .damaged-hair span,
+        .hydra-glow span {
+            color: #00726c;
+            font-size: 1rem;
+        }
+
+        .mask p,
+        .advanced p,
+        .damaged-hair p,
+        .hydra-glow p {
+            font-family: "Roboto", sans-serif;
+            text-decoration: none;
+            font-optical-sizing: auto;
+            font-weight: 400;
+            font-style: normal;
+            font-size: 0.9rem;
+            color: rgb(132, 130, 130);
+            margin-top: 20px;
+            margin-bottom: 0px;
+        }
+
+        .mask a,
+        .advanced a,
+        .damaged-hair a,
+        .hydra-glow a {
+            font-family: "Roboto", sans-serif;
+            text-decoration: none;
+            font-optical-sizing: auto;
+            font-weight: 400;
+            font-style: normal;
+            font-size: 0.9rem;
+            color: rgb(22, 21, 21);
+        }
+
+        .mask h4,
+        .advanced h4,
+        .damaged-hair h4,
+        .hydra-glow h4 {
+            font-family: "Roboto", sans-serif;
+            text-decoration: none;
+            font-optical-sizing: auto;
+            font-weight: 400;
+            font-style: normal;
+            font-size: 0.9rem;
+            color: rgb(87, 86, 86);
+            margin-top: 1px;
+            margin-top: 1px;
+
+        }
+
+        .mask h5,
+        .advanced h5,
+        .damaged-hair h5,
+        .hydra-glow h5 {
+            font-family: "Roboto", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 400;
+            font-style: normal;
+            font-size: 1rem;
+            color: rgb(15, 15, 15);
+            margin-top: 1px;
+            margin-bottom: 2px;
+        }
+
+        .mask button,
+        .advanced button,
+        .damaged-hair button,
+        .hydra-glow button {
+            padding: 2% 30% 2% 30%;
+            border-radius: 10px;
+            background-color: #FACA0C;
+            color: rgb(61, 60, 60);
+            border: none;
+            font-size: 1rem;
+            margin-bottom: 4%;
+            margin-top: 2.5%;
+            margin-left: 9%;
+            margin-right: 3%;
+            cursor: pointer;
+        }
+
+        .mask,
+        .advanced,
+        .damaged-hair,
+        .hydra-glow {
+            box-shadow: 0px 0px 2px rgba(193, 192, 192, 0.8);
+            border-radius: 5px;
+            margin: 2% 2.5% 2% 2.5%;
+        }
+
+        .cart2 * a {
+            display: flex;
+            justify-content: space-evenly;
+        }
+
+        .continue h1 {
+            font-family: "Roboto", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 600;
+            font-style: normal;
+            font-size: 2.8rem;
+            margin-top: 2%;
+            margin-bottom: 2%;
+            color: rgb(25, 25, 25);
+        }
+
+        .skin {
+            width: 65%;
+            margin: 0% 0% 0% 16%;
+        }
+
+        .skincare {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .skincare h4 {
+            font-family: "Roboto", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 600;
+            font-style: normal;
+            font-size: 1.1rem;
+            color: rgb(49, 49, 49);
+            margin-bottom: 0%;
+        }
+
+        .skincare p {
+            font-family: "Roboto", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 400;
+            font-style: normal;
+            font-size: 1rem;
+            color: #00726c;
+            cursor: pointer;
+        }
+
+        .makeup p {
+            font-family: "Roboto", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 400;
+            font-style: normal;
+            font-size: 1rem;
+            color: rgb(93, 90, 90);
+            margin-top: 1px;
+        }
+
+        .cart3 {
+            display: flex;
+            grid-template-columns: repeat(4, 1fr);
+            width: 95%;
+            margin-left: 2%;
+            margin-top: 1%;
+            margin-bottom: 2%;
+            gap: 25px;
+        }
+
+        .redensly img {
+            aspect-ratio: 1/1;
+            width: 90%;
+        }
+
+        .aha img {
+            aspect-ratio: 1/1;
+            width: 90%;
+        }
+
+        .vitamin-c img {
+            aspect-ratio: 1/1;
+            width: 100%;
+            margin-top: 7%;
+        }
+
+        .hairfall img {
+            aspect-ratio: 1/1;
+            width: 100%;
+            margin-top: 7%;
+        }
+
+        .redensly a {
+            font-family: "Roboto", sans-serif;
+            text-decoration: none;
+            font-optical-sizing: auto;
+            font-weight: 600;
+            font-style: normal;
+            font-size: 0.9rem;
+            color: rgb(8, 8, 8);
+            margin-left: 10%;
+        }
+
+        .aha a {
+            font-family: "Roboto", sans-serif;
+            text-decoration: none;
+            font-optical-sizing: auto;
+            font-weight: 600;
+            font-style: normal;
+            font-size: 0.9rem;
+            color: rgb(8, 8, 8);
+            margin-left: 2%;
+        }
+
+        .redensly p {
+            font-family: "Roboto", sans-serif;
+            text-decoration: none;
+            font-optical-sizing: auto;
+            font-weight: 400;
+            font-style: normal;
+            font-size: 0.8rem;
+            color: rgb(132, 130, 130);
+        }
+
+        .aha p {
+            font-family: "Roboto", sans-serif;
+            text-decoration: none;
+            font-optical-sizing: auto;
+            font-weight: 400;
+            font-style: normal;
+            font-size: 0.8rem;
+            color: rgb(132, 130, 130);
+            margin-right: 7%;
+            margin-top: 4px;
+        }
+
+        .redensly h3 {
+            color: #00726c;
+        }
+
+        .aha h3 {
+            color: #00726c;
+            margin-right: 20%;
+            margin-bottom: 0.1%;
+            padding: 0% 1% 0% 9%;
+        }
+
+        .redensly h3 span,
+        .aha h3 span {
+            font-family: "Roboto", sans-serif;
+            text-decoration: none;
+            font-optical-sizing: auto;
+            font-weight: 400;
+            font-style: normal;
+            font-size: 0.9rem;
+            color: rgb(66, 64, 64);
+        }
+
+        .redensly h5 {
+            font-family: "Roboto", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 400;
+            font-style: normal;
+            font-size: 1rem;
+            color: rgb(15, 15, 15);
+            margin-top: 1px;
+            margin-bottom: 5%;
+        }
+
+        .aha h5 {
+            font-family: "Roboto", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 400;
+            font-style: normal;
+            font-size: 1rem;
+            color: rgb(15, 15, 15);
+            margin-bottom: 17%;
+            margin-right: 6%;
+        }
+
+        .aha h5 span {
+            font-family: "Roboto", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 400;
+            font-style: normal;
+            font-size: 1rem;
+            color: rgb(87, 86, 86);
+            text-decoration: line-through;
+        }
+
+        .aha h4 {
+            font-family: "Roboto", sans-serif;
+            text-decoration: none;
+            font-optical-sizing: auto;
+            font-weight: 400;
+            font-style: normal;
+            font-size: 0.9rem;
+            color: rgb(66, 64, 64);
+            margin-right: 10%;
+            margin-top: 1px;
+        }
+
+        .hairfall h4,
+        .vitamin-c h4 {
+            font-family: "Roboto", sans-serif;
+            text-decoration: none;
+            font-optical-sizing: auto;
+            font-weight: 400;
+            font-style: normal;
+            font-size: 0.9rem;
+            color: rgb(66, 64, 64);
+            margin: auto;
+        }
+
+        .hairfall h5 {
+            font-family: "Roboto", sans-serif;
+            text-decoration: none;
+            font-optical-sizing: auto;
+            font-weight: 400;
+            font-style: normal;
+            font-size: 1rem;
+            color: rgb(15, 15, 15);
+            margin-top: 5%;
+            margin-bottom: 2%;
+        }
+
+        .vitamin-c h5 {
+            font-family: "Roboto", sans-serif;
+            text-decoration: none;
+            font-optical-sizing: auto;
+            font-weight: 400;
+            font-style: normal;
+            font-size: 1rem;
+            color: rgb(15, 15, 15);
+            margin-top: 5%;
+            margin-bottom: 2%;
+        }
+
+        .hairfall h3 {
+            color: #00726c;
+        }
+
+        .vitamin-c h3 {
+            color: #00726c;
+        }
+
+        .hairfall p {
+            font-family: "Roboto", sans-serif;
+            text-decoration: none;
+            font-optical-sizing: auto;
+            font-weight: 400;
+            font-style: normal;
+            font-size: 0.8rem;
+            color: rgb(132, 130, 130);
+            margin-top: 5px;
+        }
+
+        .hairfall h3 span,
+        .vitamin-c h3 span {
+            font-family: "Roboto", sans-serif;
+            text-decoration: none;
+            font-optical-sizing: auto;
+            font-weight: 400;
+            font-style: normal;
+            font-size: 0.9rem;
+            color: rgb(66, 64, 64);
+        }
+
+        .vitamin-c p {
+            font-family: "Roboto", sans-serif;
+            text-decoration: none;
+            font-optical-sizing: auto;
+            font-weight: 400;
+            font-style: normal;
+            font-size: 0.8rem;
+            color: rgb(132, 130, 130);
+            margin-top: 8px;
+        }
+
+        .hairfall a {
+            font-family: "Roboto", sans-serif;
+            text-decoration: none;
+            font-optical-sizing: auto;
+            font-weight: 600;
+            font-style: normal;
+            font-size: 0.9rem;
+            color: rgb(8, 8, 8);
+            margin-left: 20%;
+        }
+
+        .vitamin-c a {
+            font-family: "Roboto", sans-serif;
+            text-decoration: none;
+            font-optical-sizing: auto;
+            font-weight: 600;
+            font-style: normal;
+            font-size: 0.9rem;
+            color: rgb(8, 8, 8);
+            margin-left: 20%;
+        }
+
+        .redensly h1 {
+            font-family: "Roboto", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 600;
+            font-style: normal;
+            font-size: 0.7rem;
+            color: #F27B58;
+        }
+
+        .aha h1 {
+            font-family: "Roboto", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 600;
+            font-style: normal;
+            font-size: 0.7rem;
+            color: #F27B58;
+            margin-right: 5%;
+        }
+
+        .hairfall i,
+        .aha i,
+        .vitamin-c i,
+        .redensly i {
+            font-size: 12px;
+        }
+
+        .redensly,
+        .aha,
+        .hairfall,
+        .vitamin-c {
+            position: relative;
+            box-shadow: 0px 0px 2px rgba(193, 192, 192, 0.8);
+            border-radius: 5px;
+        }
+
+        .hairfall button,
+        .vitamin-c button,
+        .aha button,
+        .redensly button {
+            padding: 3% 25% 3% 25%;
+            border-radius: 10px;
+            background-color: #FACA0C;
+            color: rgb(61, 60, 60);
+            border: none;
+            font-size: 1rem;
+            position: absolute;
+            bottom: 7px;
+            margin-left: 13%;
+            margin-right: 4%;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="navbar-matter">
+            <a href="">
+                <img src="https://discoverpilgrim.com/cdn/shop/files/Pilgrim-New-Logo-Without-Tagline_25a6d4d2-b443-4c2f-b571-5e3e61c7accb.png?v=1750901817&width=280"
+                    alt="" />
+            </a>
+        </div>
+        <div class="navbar-links">
+            <a href="">Best sellers</a>
+            <a href="">Skin Care</a>
+            <a href="">Hair Care</a>
+            <a href="">Makeup</a>
+            <a href="">Men</a>
+            <a href="">Kits & Combos</a>
+            <a href="">Collections</a>
+            <a href="">Fragrances</a>
+            <a href="">Saloon Professional</a>
+            <a href="">Gifting</a>
+            <a href="">Contact Us</a>
+            <a href="">Store Locator</a>
+            <a href="">Track Order</a>
+        </div>
+        <div class="navbar-icons">
+            <a href="">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </a>
+            <a href="">
+                <i class="fa-regular fa-user"></i>
+            </a>
+            <a href="">
+                <i class="fa-regular fa-truck"></i>
+            </a>
+            <a href="">
+                <i class="fa-solid fa-cart-shopping"></i>
+            </a>
+        </div>
+    </nav>
+    <div class="new-launch">
+        <img src="https://discoverpilgrim.com/cdn/shop/files/Damage-Control_HomepageBanner_1920x520_02.gif?v=1752058550"
+            alt="">
+    </div>
+    <div class="categories">
+        <h1 align="center">Shop By Categories</h1>
+    </div>
+    <div class="categories-box">
+        <img src="https://discoverpilgrim.com/cdn/shop/files/Hair-Care-Rashmika-400x560_6fd816d0-e889-4d02-ad8b-8caad17961f1.png?v=1742470624&width=300"
+            alt="">
+        <img src="https://discoverpilgrim.com/cdn/shop/files/Skin-Care-400x560_b94a6807-7625-463a-b593-0537e8dcfb57.png?v=1742470624&width=300"
+            alt="">
+        <img src="https://discoverpilgrim.com/cdn/shop/files/Body-Care-400x560_bc79e780-c17e-483c-bf22-a88a0e4af8fe.png?v=1742470624&width=300"
+            alt="">
+        <img src="https://discoverpilgrim.com/cdn/shop/files/Makeup-400x560_1d74dd34-33c7-4bc1-8fa7-6f2b122ba5b5.png?v=1742470624&width=300"
+            alt="">
+        <img src="https://discoverpilgrim.com/cdn/shop/files/Fragrances-400x560_98b5402f-2e28-45f9-a213-6a2aca662b42.png?v=1742470624&width=300"
+            alt="">
+        <img src="https://discoverpilgrim.com/cdn/shop/files/Lip-Care-400x560_330815e1-536c-4ec5-81b8-d7c2b7cad71d.png?v=1742477613&width=300"
+            alt="">
+        <img src="https://discoverpilgrim.com/cdn/shop/files/New-Arrivals-400x560_03828d57-348f-4a7f-a021-3613391db3d8.png?v=1742477613&width=300"
+            alt="">
+        <img src="https://discoverpilgrim.com/cdn/shop/files/Bestsellers-400x560_393307f5-4388-45bb-b999-265f42b01a86.png?v=1742477613&width=300"
+            alt="">
+    </div>
+    <div class="products">
+        <a href="">View all products <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+    <div class="sellers">
+        <div class="best">
+            <h4>Bestsellers</h4>
+            <p class="see">See all</p>
+        </div>
+        <div class="adore">
+            <p>Unmissable Favourites You’ll Adore</p>
+            <a href=""><button>Trending Bestsellers</button></a>
+            <a href=""><button>Skin Care</button></a>
+            <a href=""><button>Makeup</button></a>
+            <a href=""><button>Hair Care</button></a>
+        </div>
+    </div>
+    <div class="cart1">
+        <div class="serum">
+            <img src="https://discoverpilgrim.com/cdn/shop/files/10_-Vitamin-C-Face-Serum-_30ml_-_1500x1500_-White-Background-with-claim_1.jpg?v=1750913933&width=800"
+                alt="">
+            <h4>#1 IN SKINCARE</h4>
+            <h2>10% Vitamin C Face Serum</h2>
+            <p>Glowing, Brighter Skin in 5 Days*</p>
+            <h3>30ml</h3>
+            <h5>₹545</h5>
+            <button>Add to cart</button>
+        </div>
+        <div class="hair-growth">
+            <img src="https://discoverpilgrim.com/cdn/shop/files/1_1.jpg?v=1750914640&width=500" alt="">
+            <h4>#1 IN HAIRCARE</h4>
+            <h2>Redensyl & Anagain Hair Growth Serum</h2>
+            <p>New Hair Growth in 28 Days</p>
+            <h3>3 Sizes</h3>
+            <h5>From ₹895</h5>
+            <button>Choose Variant</button>
+        </div>
+        <div class="anti-dandruff">
+            <img src="https://discoverpilgrim.com/cdn/shop/files/TeaTreeNon-DryingAnti-DandruffShampoo_1080x1080_White-background-with-Stamp.jpg?v=1750911351&width=500"
+                alt="">
+            <h4>#2 IN HAIRCARE</h4>
+            <h2>Non-Drying Anti-Dandruff Shampoo</h2>
+            <p>Reduces Visible Flakes From 1st Wash*</p>
+            <h3>200 ml</h3>
+            <h5>₹395</h5>
+            <button>Add to cart</button>
+        </div>
+        <div class="peeling-solution">
+            <img src="https://discoverpilgrim.com/cdn/shop/files/1_2_c658348b-ecea-4e5d-a194-c8e677c395fd.jpg?v=1751288156&width=500"
+                alt="">
+            <h4>#2 IN SKINCARE</h4>
+            <h2>25% AHA 2% BHA 5% PHA Peeling Solution</h2>
+            <p>10-Mins Tan Removal</p>
+            <h3>30 ml</h3>
+            <h5>₹645</h5>
+            <button>Add to cart</button>
+        </div>
+    </div>
+    <div class="buy">
+        <img src="https://discoverpilgrim.com/cdn/shop/files/B3_999_HomepageBanner_Desktop_1920x520_67e770e7-69ea-4fb5-aa86-15aa3b57db62.jpg?v=1753469511&width=2000"
+            alt="">
+    </div>
+    <div class="continue">
+        <h1 align="center">Continue Browsing</h1>
+    </div>
+    <div class="skin">
+        <div class="skincare">
+            <h4>Skincare Infused Makeup</h4>
+            <p>View all</p>
+        </div>
+        <div class="makeup">
+            <p>Makeup Crafted for Skin</p>
+        </div>
+    </div>
+    <div class="cart1">
+        <div class="serum">
+            <img src="https://discoverpilgrim.com/cdn/shop/files/Foundation_Stick_120_Light_Vanilla_1._wb.jpg?v=1753449657&width=800"
+                alt="">
+            <h4>NEW LAUNCH</h4>
+            <h2>Dream Matte Foundation Stick</h2>
+            <p>4-in-1 Stick: Conceal, Contour, Highlight & Cover</p>
+            <h3>7 Shades</h3>
+            <h5>₹845</h5>
+            <button>Select Shade</button>
+        </div>
+        <div class="hair-growth">
+            <img src="https://discoverpilgrim.com/cdn/shop/files/1.WB_657e8b6b-7cc3-4187-b353-75b0ef03b2d6.jpg?v=1750903361&width=800"
+                alt="">
+            <h4>#1 IN MAKEUP</h4>
+            <h2>Matte Me Up! Bullet Lipstick</h2>
+            <p>Lasts All Day Long</p>
+            <h3>20 Colors</h3>
+            <h5>₹595</h5>
+            <button>Select Shade</button>
+        </div>
+        <div class="anti-dandruff">
+            <img src="https://discoverpilgrim.com/cdn/shop/files/PureIvory1.jpg?v=1750895818&width=500" alt="">
+            <h4>#2 IN MAKEUP</h4>
+            <h2>Dream Matte Serum Foundation</h2>
+            <p>Makeup Meets Skincare</p>
+            <h3>7 Colors</h3>
+            <h5>₹695</h5>
+            <button>Select Shade</button>
+        </div>
+        <div class="peeling-solution">
+            <img src="https://discoverpilgrim.com/cdn/shop/files/2._WB_WSTRIP_2_1.jpg?v=1750909632&width=500" alt="">
+            <h4>#3 IN MAKEUP</h4>
+            <h2>Dubai Bling Glitter Lipstick</h2>
+            <p>Nourishing & Hydrating</p>
+            <h3>8 Colors</h3>
+            <h5>₹645</h5>
+            <button>Select Shade</button>
+        </div>
+    </div>
+    <div class="sellers">
+        <div class="best">
+            <h4>Specially Curated for Men</h4>
+            <p class="see">See all</p>
+        </div>
+        <div class="adore">
+            <p>Essential Care, Tailored for Him</p>
+            <a href=""><button>Bestseller</button></a>
+            <a href=""><button>Hair Care</button></a>
+            <a href=""><button>Skin Care</button></a>
+            <a href=""><button>Fragrances</button></a>
+        </div>
+    </div>
+    <div class="cart3">
+        <div class="redensly">
+            <img src="https://discoverpilgrim.com/cdn/shop/files/1_1_8e7af809-864c-4790-95e1-217a723a242c.jpg?v=1750916645&width=800"
+                alt="">
+            <h1 align="center">BESTSELLER</h1>
+            <a href="">Redensly & Anagain Hair Growth Serum</a>
+            <p align="center">New Hair Growth in 28 Days</p>
+            <h3 align="center"><i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <span>152 reviews</span>
+            </h3>
+            <h5 align="center">₹895</h5>
+            <button>Add to cart</button>
+        </div>
+        <div class="aha">
+            <img src="https://discoverpilgrim.com/cdn/shop/files/1_2_28d89ec8-7bc8-43d8-a53c-3c6471f8262e.jpg?v=1753708498&width=800"
+                alt="">
+            <h1 align="center">BESTSELLER</h1>
+            <a href="">25% AHA 2% BHA 5% PHA Peeling Solution for Men</a>
+            <p align="center">Reduces Blemishes</p>
+            <h3 align="center"><i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star-half-stroke"></i>
+                <span> 51 reviews</span>
+            </h3>
+            <h4 align="center">2 Sizes</h4>
+            <h5 align="center">From ₹580
+                <span>₹645</span>
+                (10% OFF)
+            </h5>
+            <button>Quick View</button>
+        </div>
+        <div class="hairfall">
+            <img src="https://discoverpilgrim.com/cdn/shop/files/1_4_d0a864f1-31f2-4718-b049-88a0691006e7.jpg?v=1753361751&width=500"
+                alt="" />
+            <a href="">Hairfall Control Shampoo</a>
+            <p align="center">Controls Hairfall</p>
+            <h3 align="center"><i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star-half-stroke"></i>
+                <span> 9 reviews</span>
+            </h3>
+            <h4 align="center">200 ml</h4>
+            <h5 align="center">₹395</h5>
+            <button>Add to cart</button>
+        </div>
+        <div class="vitamin-c">
+            <img src="https://discoverpilgrim.com/cdn/shop/files/10_-Vitamin-C-Face-Serum-_30ml_-_1500x1500_-White-Background-with-claim_1.jpg?v=1750913933&width=500"
+                alt="">
+            <a href="">10% Vitamin C Face serum</a>
+            <p align="center">Glowing,Brighter Skin in 5 Days*</p>
+            <h3 align="center"><i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <span> 12 reviews</span>
+            </h3>
+            <h4 align="center">30 ml</h4>
+            <h5 align="center">₹545</h5>
+            <button>Add to cart</button>
+        </div>
+    </div>
+    <div class="shop">
+        <h1 align="center">Shop by category</h1>
+    </div>
+    <div class="shop-box">
+        <img src="https://discoverpilgrim.com/cdn/shop/files/Hair-Serums-248x-332.png?v=1750904452&width=200" alt="">
+        <img src="https://discoverpilgrim.com/cdn/shop/files/Shampoos-_-Conditioners--248--332.png-2.png?v=1750904439&width=200"
+            alt="">
+        <img src="https://discoverpilgrim.com/cdn/shop/files/Hair-Masks-248x332.png?v=1750904445&width=200" alt="">
+        <img src="https://discoverpilgrim.com/cdn/shop/files/Sunscreens-W-248-H-332_1.png?v=1729054657&width=200"
+            alt="">
+        <img src="https://discoverpilgrim.com/cdn/shop/files/Moisturizers-W-248-H-332_1.png?v=1729054698&width=200"
+            alt="">
+        <img src="https://discoverpilgrim.com/cdn/shop/files/Face-Serums-W-248-H-332_1.png?v=1729054698&width=200"
+            alt="">
+        <img src="https://discoverpilgrim.com/cdn/shop/files/Face-Washes-W-248-H-332_1.png?v=1729054698&width=200"
+            alt="">
+        <img src="https://discoverpilgrim.com/cdn/shop/files/Perfumes-_-Body-Mists-W-248-H-332_1.png?v=1729054699&width=200"
+            alt="">
+        <img src="https://discoverpilgrim.com/cdn/shop/files/mackup-W-248-H-332_1_1.png?v=1729054847&width=200" alt="">
+        <img src="https://discoverpilgrim.com/cdn/shop/files/Face-W-248-H-332_1.png?v=1729054847&width=200" alt="">
+        <img src="https://discoverpilgrim.com/cdn/shop/files/Eyes-W-248-H-332_1.png?v=1729054847&width=200" alt="">
+        <img src="https://discoverpilgrim.com/cdn/shop/files/Lips-W-248-H-332_1.png?v=1729054846&width=200" alt="">
+    </div>
+    <div class="cart2">
+        <div class="advanced">
+            <img src="https://discoverpilgrim.com/cdn/shop/files/1_107f9262-c14a-449d-99e1-929d5229a0b6.jpg?v=1750915998&width=500"
+                alt="">
+            <h1 align="center">NEW LAUNCH</h1>
+            <a href="">Korean Advanced Damage Repair Shampoo</a>
+            <p align="center">Restores Damaged Hair</p>
+            <h3 align="center"><span>★★★★★</span>
+                18 reviews</h3>
+            <h4 align="center">2 Sizes</h4>
+            <h5 align="center">From ₹345</h5>
+            <button>Quick View</button>
+        </div>
+        <div class="damaged-hair">
+            <img src="https://discoverpilgrim.com/cdn/shop/files/1_c7c60741-d249-4767-8d5b-9ba1dbc8f7b4.jpg?v=1753707234&width=800"
+                alt="">
+            <h1 align="center">NEW LAUNCH</h1>
+            <a href="">Korean Advanced Damage Repair Conditioner</a>
+            <p align="center">Nourishes & Softens</p>
+            <h3 align="center"><span>★★★★★</span>
+                16 reviews</h3>
+            <h4 align="center">200 ml</h4>
+            <h5 align="center">₹395</h5>
+            <button>Add to cart</button>
+        </div>
+        <div class="mask">
+            <img src="https://discoverpilgrim.com/cdn/shop/files/1.1_2d51ed1c-fa6d-4280-8b5d-f480434cb024.jpg?v=1753707237&width=800"
+                alt="">
+            <h1 align="center">NEW LAUNCH</h1>
+            <a href="">Korean Advanced Damage Repair Hair Mask</a>
+            <p align="center">Nourishes & Softens</p>
+            <h3 align="center"><span>★★★★★</span>
+                17 reviews</h3>
+            <h4 align="center">200 ml</h4>
+            <h5 align="center">₹595</h5>
+            <button>Add to cart</button>
+        </div>
+        <div class="hydra-glow">
+            <img src="https://discoverpilgrim.com/cdn/shop/files/1_14e8229d-6774-4d1f-b7fc-56174be6d7e5.jpg?v=1753167112&width=500"
+                alt="">
+            <h1 align="center">NEW LAUNCH</h1>
+            <a href="">Korean Hydra Glow Moisturizers</a>
+            <p align="center">Instant Glass Skin Glow</p>
+            <h3 align="center"><span>★★★★★</span>
+                15 reviews</h3>
+            <h4 align="center">200 ml</h4>
+            <h5 align="center">₹595</h5>
+            <button>Add to cart</button>
+        </div>
+    </div>
+    <div class="google">
+        <img src="https://discoverpilgrim.com/cdn/shop/files/AppDownload_DesktopHomepageBanner_1920x520px.jpg?v=1750914658&width=2000"
+            alt="">
+    </div>
+    <div class="looking">
+        <h1 align="center">What Are You Looking For Today?</h1>
+    </div>
+    <div class="looking-box">
+        <img src="https://discoverpilgrim.com/cdn/shop/files/Bright-Skin-500x500.png?v=1732700599&width=360" alt="">
+        <img src="https://discoverpilgrim.com/cdn/shop/files/Dandruff-free-Scalp-500x500.png?v=1732700599&width=360"
+            alt="">
+        <img src="https://discoverpilgrim.com/cdn/shop/files/Hydrated-Skin-500x500_290764b7-407c-4f59-a820-f0a8972ee609.png?v=1738132629&width=360"
+            alt="">
+        <img src="https://discoverpilgrim.com/cdn/shop/files/Voluminous-Hair-500x500_c9c34271-d4b2-4d26-adfc-8540bc0dd328.png?v=1738132660&width=360"
+            alt="">
+        <img src="https://discoverpilgrim.com/cdn/shop/files/Youthful-Radiance-500x500_f656fef7-db5e-4e21-bcc6-8edbb368c7db.png?v=1738132689&width=360"
+            alt="">
+        <img src="https://discoverpilgrim.com/cdn/shop/files/Healthy_-Shiny-Hair-500x500.png?v=1732700600&width=360"
+            alt="">
+    </div>
+    <div class="shop">
+        <h1 align="center">Shop by Ingredients</h1>
+    </div>
+    <div class="shop-by">
+        <img src="https://discoverpilgrim.com/cdn/shop/files/Ceramides_500x500_582fb1e8-225c-439f-bf41-cb7e8c2d19e3.png?v=1750909244&width=360"
+            alt="">
+        <img src="https://discoverpilgrim.com/cdn/shop/files/Vitamin-C_1.png?v=1729245570&width=360" alt="">
+        <img src="https://discoverpilgrim.com/cdn/shop/files/Niacinamide_1.png?v=1729245570&width=360" alt="">
+        <img src="https://discoverpilgrim.com/cdn/shop/files/tea-tree_1.png?v=1729246424&width=360" alt="">
+        <img src="https://discoverpilgrim.com/cdn/shop/files/Redensyl_1.png?v=1729246424&width=360" alt="">
+        <img src="https://discoverpilgrim.com/cdn/shop/files/Squalane_1.png?v=1750904541&width=360" alt="">
+    </div>
+    <div class="sellers">
+        <div class="best">
+            <h4>Save with Sets</h4>
+            <p class="see">See all</p>
+        </div>
+        <div class="adore">
+            <p>Curated Sets for Amazing Results</p>
+            <a href=""><button>Bestsellers</button></a>
+            <a href=""><button>Hair Care</button></a>
+            <a href=""><button>Skin Care</button></a>
+            <a href=""><button>Fragrances</button></a>
+        </div>
+    </div>
+    <div class="celeb">
+        <h1 align="center">Celeb Must-Haves</h1>
+        <img src="https://discoverpilgrim.com/cdn/shop/files/Rashmika-Fav-1080x1080.jpg?v=1750900457&width=600" alt="">
+        <img src="https://discoverpilgrim.com/cdn/shop/files/Jennifer_CelebMust-Haves_1080x1080px.jpg?v=1750909181&width=600"
+            alt="">
+        <img src="https://discoverpilgrim.com/cdn/shop/files/Manisha-Picks-1080x1080_1.jpg?v=1750901860&width=600"
+            alt="">
+    </div>
+    <div class="piligrim">
+        <div class="piligrim-code">
+            <img src="https://discoverpilgrim.com/cdn/shop/files/New-Pilgrim-Code-Teal-2_1.png?v=1731330255&width=800"
+                alt="">
+        </div>
+        <div class="piligrim-matter">
+            <h1 align="center">Our Promise</h1>
+            <p align="center" class="clean">Pilgrim is "Clean Compatible". Not just <span>free of harmful and
+                    toxic</span></p>
+            <p align="center" class="chem"><span>chemicals</span>
+                but uses only those ingredients that either enhance the health</p>
+            <p align="center" class="hair">of our hair &</p>
+            <p align="center" class="skin">skin or support the
+                <span>effectiveness of formulations.</span>
+            </p>
+        </div>
+    </div>
+    <div class="customer">
+        <h1 align="center">Customer Testimonials</h1>
+    </div>
+    <div class="states">
+        <img src="https://discoverpilgrim.com/cdn/shop/files/Testimonial-1080x1500-5.png?v=1690214817&width=600" alt="">
+        <img src="https://discoverpilgrim.com/cdn/shop/files/Testimonial-1080x1500-1.png?v=1690214817&width=600" alt="">
+        <img src="https://discoverpilgrim.com/cdn/shop/files/Testimonial-1080x1500-2.png?v=1690214817&width=600" alt="">
+        <img src="https://discoverpilgrim.com/cdn/shop/files/Testimonial-1080x1500-4.png?v=1690214817&width=600" alt="">
+    </div>
+    <div class="line">
+        <hr class="underline" />
+    </div>
+    <div class="discover">
+        <img src="https://discoverpilgrim.com/cdn/shop/files/WBCS-Strip-1920X150.png?v=1750910056&width=2000" alt="">
+    </div>
+    <div class="footer">
+        <div class="info">
+            <h3>INFORMATION</h3>
+            <a href="">Track your order</a>
+            <a href="">About Us</a>
+            <a href="">Contact Us</a>
+            <a href="">FAQ</a>
+            <a href="">Careers</a>
+            <a href="">Affiliate Program</a>
+            <a href="">Corporate Gifting</a>
+            <a href="">Store Locator</a>
+        </div>
+        <div class="important">
+            <h3>IMPORTANT LINKS</h3>
+            <a href="">PilgrimTRIBE Loyalty Program</a>
+            <a href="">Shipping & Returns</a>
+            <a href="">Terms & Conditions</a>
+            <a href="">Privacy Policy</a>
+            <a href="">Refund policy</a>
+            <a href="">Download App
+                <button>EXCLUSIVE PERKS</button></a>
+            <a href="">Blogs</a>
+            <a href="">Pilgrim T-shirts</a>
+        </div>
+        <div class="you">
+            <h3>YOU'LL LOVE US HERE</h3>
+            <a href=""><i class="fa-brands fa-facebook-f"></i></a>
+            <a href=""><i class="fa-brands fa-instagram"></i></a>
+            <a href=""><i class="fa-brands fa-youtube"></i></a>
+            <a href=""><i class="fa-brands fa-linkedin-in"></i></a>
+        </div>
+    </div>
+</body>
+
+</html>
